@@ -634,12 +634,12 @@ const ACTIVITY_ACTION_META={
   rejected:{key:'rejected',label:'Reject',fullLabel:'Rejected',color:'#dc2626',bg:'#fef2f2',border:'#fecaca'}
 };
 const ACTIVITY_RANGES=[
-  {key:'3d',label:'3D',days:3,bucket:'day',bucketLabel:'Daily',title:'Last 3 days (daily shading)'},
-  {key:'7d',label:'7D',days:7,bucket:'day',bucketLabel:'Daily',title:'Last 7 days (daily shading)'},
-  {key:'30d',label:'30D',days:30,bucket:'week',bucketLabel:'Weekly',title:'Last 30 days (weekly shading)'},
-  {key:'90d',label:'90D',days:90,bucket:'month',bucketLabel:'Monthly',title:'Last 90 days (monthly shading)'},
-  {key:'180d',label:'6M',days:180,bucket:'month',bucketLabel:'Monthly',title:'Last 6 months (monthly shading)'},
-  {key:'365d',label:'1Y',days:365,bucket:'month',bucketLabel:'Monthly',title:'Last 1 year (monthly shading)'}
+  {key:'3d',label:'3D',days:3,bucket:'day',bucketLabel:'Daily',title:'Last 3 days'},
+  {key:'7d',label:'7D',days:7,bucket:'day',bucketLabel:'Daily',title:'Last 7 days'},
+  {key:'30d',label:'30D',days:30,bucket:'week',bucketLabel:'Weekly',title:'Last 30 days'},
+  {key:'90d',label:'90D',days:90,bucket:'month',bucketLabel:'Monthly',title:'Last 90 days'},
+  {key:'180d',label:'6M',days:180,bucket:'month',bucketLabel:'Monthly',title:'Last 6 months'},
+  {key:'365d',label:'1Y',days:365,bucket:'month',bucketLabel:'Monthly',title:'Last 1 year'}
 ];
 const ACTIVITY_MONTH_NAMES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function activityRangeConfig(rangeKey){
@@ -1610,7 +1610,7 @@ function render(){
   `:'';
   const contentHTML=`<div class="ct ${view==='dashboard'?'dashboard-limited':''}">${selectBar}${view==='dashboard'?filtContent:''}${dashContent}${view==='list'?gH:''}</div>`;
   const workspaceHTML=isPapers
-    ?`<div class="papers-shell"><aside class="activity-sidebar" id="activitySidebar" aria-label="Submission activity timeline">${renderActivitySidebarInner()}</aside><div class="papers-main">${toolbarHTML}${contentHTML}</div></div>`
+    ?`<div class="papers-shell"><div class="papers-main">${toolbarHTML}${contentHTML}</div><aside class="activity-sidebar" id="activitySidebar" aria-label="Submission activity timeline">${renderActivitySidebarInner()}</aside></div>`
     :`${toolbarHTML}${contentHTML}`;
 
   app.innerHTML=`
