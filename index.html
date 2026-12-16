@@ -179,6 +179,15 @@ textarea.fi{resize:vertical;min-height:42px}
 .journal-suggestions:empty{display:none}
 .journal-suggestion{display:block;width:100%;padding:7px 8px;border:0;border-radius:5px;background:transparent;color:var(--text);font:inherit;font-size:11.5px;text-align:left;cursor:pointer}
 .journal-suggestion:hover,.journal-suggestion.active{background:#f5f3ff;color:#6d28d9}
+.note-picker-wrap{position:relative}
+.note-suggestions{position:absolute;z-index:35;left:0;right:0;top:calc(100% + 3px);background:var(--card);border:1px solid var(--border);border-radius:7px;box-shadow:var(--shl);padding:3px}
+.note-suggestions.open-up{top:auto;bottom:calc(100% + 3px)}
+.note-suggestions:empty{display:none}
+.note-suggestion{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:6px 8px;border:0;border-radius:5px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.note-suggestion:hover,.note-suggestion.active{background:#f5f3ff;color:#6d28d9}
+.note-suggestion-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--t3)}
+.note-suggestion:hover .note-suggestion-tag,.note-suggestion.active .note-suggestion-tag{color:#7c3aed}
+.note-suggestion-name{font-size:11.5px;font-weight:600;line-height:1.3;word-break:break-word}
 .hist-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
 .hist-sec h3{font-size:12.5px;font-weight:700;margin-bottom:8px}
 .hist-item{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--ibg);border:1px solid var(--border);border-radius:7px;margin-bottom:5px;font-size:11.5px}
@@ -289,10 +298,66 @@ textarea.fi{resize:vertical;min-height:42px}
 .card-info-stack{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;margin-bottom:6px}
 .card-info-stack .cjn{width:100%;margin-bottom:0}
 .tag-stack{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:4px;width:100%}
+/* Independent activity tracking sidebar */
+.papers-shell{display:flex;align-items:flex-start;gap:16px;width:100%;padding:10px 20px 60px}
+.papers-main{flex:1;min-width:0}
+.papers-main .tb{padding:0 0 12px}
+.papers-main .ct{padding:0}
+.papers-main .ct.dashboard-limited{margin:0 auto}
+.papers-main .select-mode-bar{margin:0 0 10px;border:1px solid var(--border);border-radius:9px}
+.activity-sidebar{flex:0 0 242px;width:242px;position:sticky;top:12px;display:flex;flex-direction:column;max-height:clamp(300px,calc(80vh - 295px),740px);max-height:clamp(300px,calc(80dvh - 295px),740px);background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 3px rgba(28,25,23,.05);overflow:hidden}
+.as-head{flex-shrink:0;padding:10px 10px 9px;border-bottom:1px solid var(--border);background:var(--card)}
+.as-title-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.as-title{font-size:11.5px;font-weight:800;color:var(--text);letter-spacing:-.1px;display:flex;align-items:center;gap:5px}
+.as-meta{font-size:9.5px;font-weight:600;color:var(--t3);display:flex;align-items:center;gap:4px}
+.as-total{background:var(--ibg);border:1px solid var(--border);color:var(--t2);padding:0 5px;border-radius:999px;font-size:9.5px;font-weight:800;line-height:1.5}
+.as-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px}
+.as-filter{display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 4px;border-radius:6px;border:1px solid var(--border);background:var(--ibg);color:var(--t3);font-size:9.5px;font-weight:700;cursor:pointer;user-select:none;transition:all .15s;min-width:0}
+.as-filter input{width:11px;height:11px;margin:0;cursor:pointer;flex-shrink:0}
+.as-filter .as-flbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.as-filter .as-fcnt{font-style:normal;font-size:9px;opacity:.75;font-weight:800}
+.as-filter.on.act-submitted{background:#faf7ff;border-color:#ddd6fe;color:#5b21b6}
+.as-filter.on.act-submitted input{accent-color:#7c3aed}
+.as-filter.on.act-accepted{background:#f3fcf6;border-color:#bbf7d0;color:#166534}
+.as-filter.on.act-accepted input{accent-color:#16a34a}
+.as-filter.on.act-rejected{background:#fef6f6;border-color:#fecaca;color:#991b1b}
+.as-filter.on.act-rejected input{accent-color:#dc2626}
+.as-ranges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:7px;padding:2px;border-radius:7px;background:var(--ibg);border:1px solid var(--border)}
+.as-range-btn{border:none;background:transparent;color:var(--t2);font:inherit;font-size:9.5px;font-weight:700;padding:4px 0;border-radius:5px;cursor:pointer;transition:all .15s}
+.as-range-btn:hover{color:var(--text)}
+.as-range-btn.ac{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(28,25,23,.1)}
+.as-scroll{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d6d3d1 transparent}
+.as-scroll::-webkit-scrollbar{width:5px}
+.as-scroll::-webkit-scrollbar-track{background:transparent}
+.as-scroll::-webkit-scrollbar-thumb{background:#d6d3d1;border-radius:999px}
+.as-band{padding:8px 10px 9px}
+.as-band + .as-band{border-top:1px solid rgba(228,224,219,.72)}
+.as-band-tint{background:#f6f4ef}
+.as-band-white{background:#ffffff}
+.as-band-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.as-band-label{font-size:9.5px;font-weight:700;color:#78716c;letter-spacing:.15px}
+.as-band-count{font-size:9px;font-weight:700;color:var(--t3)}
+.as-band-list{position:relative;padding-left:11px;display:flex;flex-direction:column;gap:5px}
+.as-band-list::before{content:'';position:absolute;left:2.5px;top:5px;bottom:5px;width:1.5px;background:rgba(214,211,209,.8);border-radius:1px}
+.as-item{position:relative;display:block;width:100%;text-align:left;border:none;background:transparent;padding:3px 5px;margin:-2px -5px;border-radius:6px;cursor:pointer;font:inherit;color:inherit;transition:background .15s}
+.as-item:hover{background:rgba(124,58,237,.055)}
+.as-item:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.as-dot{position:absolute;left:-11px;top:7px;width:7px;height:7px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(28,25,23,.06)}
+.as-band-tint .as-dot{border-color:#f6f4ef}
+.as-item-top{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:2px}
+.as-badge{display:inline-flex;align-items:center;padding:1px 5px;border-radius:4px;font-size:8.5px;font-weight:800;letter-spacing:.1px;border:1px solid transparent;line-height:1.35}
+.as-date{font-size:9.5px;font-weight:600;color:var(--t3);white-space:nowrap}
+.as-item-title{font-size:10.5px;font-weight:600;line-height:1.3;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.as-item-journal{font-size:9.5px;font-style:italic;color:var(--t2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-empty{padding:20px 14px;text-align:center;color:var(--t3);font-size:10.5px;line-height:1.5}
+@media(max-width:920px){
+  .papers-shell{flex-direction:column;gap:12px}
+  .activity-sidebar{position:static;flex:0 0 auto;width:100%;max-height:290px}
+}
 @media(hover:none){.tl-ev-action{opacity:1}}
 @media(max-width:520px){
   .header{padding:20px 14px 16px}.header h1{font-size:18px}
-  .tabs,.tb,.ct,.ebar,.backup-bar{padding-left:14px;padding-right:14px}
+  .tabs,.tb,.ct,.ebar,.backup-bar,.papers-shell{padding-left:14px;padding-right:14px}
   .cg{grid-template-columns:1fr}.fr{flex-direction:column;gap:10px}
   .fr .nw,.fr .nw2{flex:1}.md{padding:18px 14px}
   .hbtn{padding:7px 12px;font-size:11px}.qbs{display:none}
@@ -380,6 +445,22 @@ function normalizeTimelineLabel(value){
   const label=typeof value==='string'?value:value?.label;
   return String(label||'').trim().toLowerCase().replace(/\s+/g,' ');
 }
+function normalizeTimelineJournal(value){
+  return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+}
+function isTimelineNonJournalRemark(rawNote){
+  const text=String(rawNote||'').trim();
+  if(!text)return true;
+  return /^(minor|major|revision\b|revision under review|under review|under consideration|resubmitted|re-submitted|prescreen|desk reject|extension|proof|transfer|first review|second review|third review|round\s*\d+|r\d+\b|\d+\s*(reviewers?|rounds?|comments?))\b/i.test(text);
+}
+function timelineNoteJournalKey(event){
+  const head=String(event?.note||'').split(';',1)[0].trim();
+  if(isTimelineNonJournalRemark(head))return'';
+  return normalizeTimelineJournal(head);
+}
+function isSubmissionTimelineLabel(value){
+  return['submitted','resubmit','resubmitted'].includes(normalizeTimelineLabel(value));
+}
 function timelineStatusForEvent(event){
   const statusByLabel={
     'submitted':'with_editor','resubmit':'with_editor','resubmitted':'with_editor',
@@ -390,17 +471,121 @@ function timelineStatusForEvent(event){
   };
   return statusByLabel[normalizeTimelineLabel(event)]||'';
 }
-function latestMappedTimelineStatus(events){
+function resolveTimelineEventStatuses(events,context={}){
+  const ordered=sortTimelineEvents(events);
+  const paperJournalKey=normalizeTimelineJournal(context?.journal||'');
+  const currentStatus=context?.currentStatus==='submitted'?'with_editor':String(context?.currentStatus||'');
+  const targetEvent=context?.targetEvent||null;
+  let activeJournal='';
+  let hasRevision=false;
+  let cycleEnded=false;
+  let sawResetOrTerminal=false;
+
+  return ordered.map(event=>{
+    const label=normalizeTimelineLabel(event);
+    const rawHead=String(event?.note||'').split(';',1)[0].trim();
+    const noteKey=normalizeTimelineJournal(rawHead);
+    const evJournal=timelineNoteJournalKey(event);
+    let status=timelineStatusForEvent(event);
+
+    if(isSubmissionTimelineLabel(label)){
+      if(cycleEnded){
+        cycleEnded=false;hasRevision=false;sawResetOrTerminal=true;
+        activeJournal=evJournal;
+      }else if(evJournal&&activeJournal&&evJournal!==activeJournal){
+        hasRevision=false;sawResetOrTerminal=true;
+        activeJournal=evJournal;
+      }else if(!activeJournal&&evJournal){
+        activeJournal=evJournal;
+      }
+      return{event,status,journal:activeJournal||evJournal};
+    }
+
+    if(['accepted','rejected','withdrawn'].includes(label)){
+      cycleEnded=true;hasRevision=false;sawResetOrTerminal=true;
+      if(evJournal)activeJournal=evJournal;
+      return{event,status,journal:evJournal||activeJournal};
+    }
+
+    if(['minor revision','major revision','revision requested'].includes(label)){
+      if(cycleEnded){cycleEnded=false;activeJournal=evJournal||activeJournal}
+      else if(!activeJournal&&evJournal){activeJournal=evJournal}
+      hasRevision=true;
+      return{event,status,journal:activeJournal||evJournal};
+    }
+
+    if(['revision submitted','revision under review'].includes(label)){
+      cycleEnded=false;
+      if(!activeJournal&&evJournal)activeJournal=evJournal;
+      hasRevision=true;
+      return{event,status,journal:activeJournal||evJournal};
+    }
+
+    if(label==='under review'){
+      if(noteKey==='revision under review'){
+        cycleEnded=false;hasRevision=true;
+        return{event,status:'revision_under_review',journal:activeJournal||paperJournalKey};
+      }
+      if(cycleEnded){
+        cycleEnded=false;hasRevision=false;
+        if(evJournal)activeJournal=evJournal;
+        return{event,status:'under_review',journal:evJournal||activeJournal};
+      }
+      const isTarget=targetEvent?event===targetEvent:false;
+      const effectiveJournal=evJournal||(isTarget?paperJournalKey:'');
+      if(hasRevision){
+        if(effectiveJournal&&activeJournal&&effectiveJournal!==activeJournal){
+          activeJournal=effectiveJournal;hasRevision=false;
+          return{event,status:'under_review',journal:effectiveJournal};
+        }
+        if(!activeJournal&&effectiveJournal)activeJournal=effectiveJournal;
+        return{event,status:'revision_under_review',journal:activeJournal||effectiveJournal};
+      }
+      if(isTarget&&(currentStatus==='revision'||currentStatus==='revision_under_review')&&!sawResetOrTerminal){
+        const knownPriorJournal=activeJournal||paperJournalKey;
+        if(!effectiveJournal||!knownPriorJournal||effectiveJournal===knownPriorJournal){
+          if(!activeJournal&&effectiveJournal)activeJournal=effectiveJournal;
+          hasRevision=true;
+          return{event,status:'revision_under_review',journal:activeJournal||effectiveJournal};
+        }
+      }
+      if(evJournal&&activeJournal&&evJournal!==activeJournal){
+        activeJournal=evJournal;
+      }else if(!activeJournal&&evJournal){
+        activeJournal=evJournal;
+      }
+      return{event,status:'under_review',journal:activeJournal||effectiveJournal};
+    }
+
+    return{event,status,journal:evJournal||activeJournal};
+  });
+}
+function latestMappedTimelineStatus(events,context={}){
   let status='';
-  sortTimelineEvents(events).forEach(event=>{const mapped=timelineStatusForEvent(event);if(mapped)status=mapped});
+  resolveTimelineEventStatuses(events,context).forEach(entry=>{if(entry.status)status=entry.status});
   return status;
 }
-function suggestedTimelineStatusForNewEvent(currentStatus,events,event){
+function resolvedStatusForNewTimelineEvent(currentStatus,events,event,paperJournal=''){
   if(!timelineStatusForEvent(event))return'';
   const current=currentStatus==='submitted'?'with_editor':String(currentStatus||'');
-  const before=latestMappedTimelineStatus(events);
-  const after=latestMappedTimelineStatus([...(Array.isArray(events)?events:[]),event]);
-  return after&&after!==before&&after!==current?after:'';
+  const resolved=resolveTimelineEventStatuses([...(Array.isArray(events)?events:[]),event],{journal:paperJournal,currentStatus:current,targetEvent:event});
+  const target=resolved.find(entry=>entry.event===event);
+  return target?.status||timelineStatusForEvent(event);
+}
+function suggestedTimelineStatusForNewEvent(currentStatus,events,event,paperJournal=''){
+  if(!timelineStatusForEvent(event))return'';
+  const current=currentStatus==='submitted'?'with_editor':String(currentStatus||'');
+  const resolved=resolveTimelineEventStatuses([...(Array.isArray(events)?events:[]),event],{journal:paperJournal,currentStatus:current,targetEvent:event});
+  let lastMapped=null;
+  resolved.forEach(entry=>{if(entry.status)lastMapped=entry});
+  if(!lastMapped||lastMapped.event!==event)return'';
+  return lastMapped.status&&lastMapped.status!==current?lastMapped.status:'';
+}
+function suggestedSubmissionDateForNewEvent(currentSubmittedDate,event){
+  if(!isSubmissionTimelineLabel(event))return'';
+  const date=String(event?.date||'').trim();
+  if(!date)return'';
+  return date!==String(currentSubmittedDate||'').trim()?date:'';
 }
 const timelineLabelsEqual=(left,right)=>normalizeTimelineLabel(left)===normalizeTimelineLabel(right);
 function timelineEventChoices(values,events=[]){
@@ -441,6 +626,143 @@ function countSubmissionAttemptsByMonth(items){
   return counts;
 }
 // END TIMELINE SORT HELPERS
+
+// BEGIN ACTIVITY SIDEBAR HELPERS
+const ACTIVITY_ACTION_META={
+  submitted:{key:'submitted',label:'Submit',fullLabel:'Submitted',color:'#7c3aed',bg:'#f5f3ff',border:'#ddd6fe'},
+  accepted:{key:'accepted',label:'Accept',fullLabel:'Accepted',color:'#16a34a',bg:'#f0fdf4',border:'#bbf7d0'},
+  rejected:{key:'rejected',label:'Reject',fullLabel:'Rejected',color:'#dc2626',bg:'#fef2f2',border:'#fecaca'}
+};
+const ACTIVITY_RANGES=[
+  {key:'3d',label:'3D',days:3,bucket:'day',bucketLabel:'Daily',title:'Last 3 days (daily shading)'},
+  {key:'7d',label:'7D',days:7,bucket:'day',bucketLabel:'Daily',title:'Last 7 days (daily shading)'},
+  {key:'30d',label:'30D',days:30,bucket:'week',bucketLabel:'Weekly',title:'Last 30 days (weekly shading)'},
+  {key:'90d',label:'90D',days:90,bucket:'month',bucketLabel:'Monthly',title:'Last 90 days (monthly shading)'},
+  {key:'180d',label:'6M',days:180,bucket:'month',bucketLabel:'Monthly',title:'Last 6 months (monthly shading)'},
+  {key:'365d',label:'1Y',days:365,bucket:'month',bucketLabel:'Monthly',title:'Last 1 year (monthly shading)'}
+];
+const ACTIVITY_MONTH_NAMES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function activityRangeConfig(rangeKey){
+  return ACTIVITY_RANGES.find(item=>item.key===rangeKey)||ACTIVITY_RANGES[2];
+}
+function parseIsoDateParts(isoDate){
+  const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate||'').trim());
+  if(!match)return null;
+  const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]);
+  const utc=Date.UTC(year,month-1,day);
+  const check=new Date(utc);
+  if(check.getUTCFullYear()!==year||check.getUTCMonth()!==month-1||check.getUTCDate()!==day)return null;
+  return{year,month,day,utc};
+}
+function formatUtcIsoDate(utcMs){
+  const d=new Date(utcMs);
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+}
+function addDaysIsoDate(isoDate,deltaDays){
+  const parts=parseIsoDateParts(isoDate);if(!parts)return'';
+  return formatUtcIsoDate(parts.utc+deltaDays*86400000);
+}
+function activityActionForEvent(event){
+  const label=normalizeTimelineLabel(event);
+  if(['submitted','resubmit','resubmitted'].includes(label))return'submitted';
+  if(label==='accepted')return'accepted';
+  if(label==='rejected')return'rejected';
+  return'';
+}
+function activityEventJournalDisplay(event,paperJournal=''){
+  const head=String(event?.note||'').split(';',1)[0].trim();
+  if(head&&!isTimelineNonJournalRemark(head))return head;
+  return String(paperJournal||'').trim()||head||'';
+}
+function activityBucketForDate(isoDate,granularity,referenceDate){
+  const parts=parseIsoDateParts(isoDate);
+  const refParts=parseIsoDateParts(referenceDate);
+  if(!parts)return{key:'unknown',label:'Undated'};
+  const shortMonth=ACTIVITY_MONTH_NAMES[parts.month-1];
+  if(granularity==='day'){
+    const diff=refParts?Math.round((refParts.utc-parts.utc)/86400000):null;
+    let label=`${shortMonth} ${parts.day}`;
+    if(refParts&&parts.year!==refParts.year)label+=`, ${parts.year}`;
+    if(diff===0)label=`Today · ${shortMonth} ${parts.day}`;
+    else if(diff===1)label=`Yesterday · ${shortMonth} ${parts.day}`;
+    return{key:isoDate,label};
+  }
+  if(granularity==='week'){
+    const dow=(new Date(parts.utc).getUTCDay()+6)%7;
+    const startUtc=parts.utc-dow*86400000;
+    const endUtc=startUtc+6*86400000;
+    const start=new Date(startUtc),end=new Date(endUtc);
+    const key=formatUtcIsoDate(startUtc);
+    const sM=ACTIVITY_MONTH_NAMES[start.getUTCMonth()],eM=ACTIVITY_MONTH_NAMES[end.getUTCMonth()];
+    const span=sM===eM?`${sM} ${start.getUTCDate()}–${end.getUTCDate()}`:`${sM} ${start.getUTCDate()} – ${eM} ${end.getUTCDate()}`;
+    if(refParts){
+      const refDow=(new Date(refParts.utc).getUTCDay()+6)%7;
+      const refWeekStart=refParts.utc-refDow*86400000;
+      if(startUtc===refWeekStart)return{key,label:`This Week · ${span}`};
+    }
+    let label=span;
+    if(refParts&&start.getUTCFullYear()!==refParts.year&&end.getUTCFullYear()!==refParts.year)label+=`, ${start.getUTCFullYear()}`;
+    return{key,label};
+  }
+  const key=`${parts.year}-${String(parts.month).padStart(2,'0')}`;
+  return{key,label:`${shortMonth} ${parts.year}`};
+}
+function collectActivitySidebarEntries(paperList,options={}){
+  const range=activityRangeConfig(options.rangeKey||'30d');
+  const referenceDate=options.referenceDate||(typeof td==='function'?td():new Date().toISOString().slice(0,10));
+  const cutoffDate=addDaysIsoDate(referenceDate,-(range.days-1));
+  const filters=options.filters||{submitted:true,accepted:true,rejected:true};
+  const inRange=[];
+  (paperList||[]).forEach((paper,paperIndex)=>{
+    const orderedDesc=sortTimelineEvents(paper?.timeline,true);
+    orderedDesc.forEach((event,eventIndex)=>{
+      const action=activityActionForEvent(event);
+      if(!action)return;
+      const date=String(event?.date||'').trim();
+      if(!parseIsoDateParts(date))return;
+      if(cutoffDate&&date<cutoffDate)return;
+      inRange.push({
+        id:`${paper?.id||paperIndex}:${event?.id||eventIndex}`,
+        paperId:String(paper?.id||''),
+        paperTitle:String(paper?.title||'(Untitled)'),
+        journal:activityEventJournalDisplay(event,paper?.journal),
+        action,
+        date,
+        label:String(event?.label||ACTIVITY_ACTION_META[action].fullLabel),
+        note:String(event?.note||'').trim(),
+        paperIndex,
+        eventIndex
+      });
+    });
+  });
+  inRange.sort((left,right)=>{
+    const dateCmp=right.date.localeCompare(left.date);
+    if(dateCmp)return dateCmp;
+    if(left.paperId===right.paperId)return left.eventIndex-right.eventIndex;
+    const actionRank={accepted:0,submitted:1,rejected:2};
+    const rankCmp=(actionRank[left.action]??9)-(actionRank[right.action]??9);
+    if(rankCmp)return rankCmp;
+    return left.paperIndex-right.paperIndex;
+  });
+  const counts={submitted:0,accepted:0,rejected:0};
+  inRange.forEach(item=>{counts[item.action]+=1});
+  const visible=inRange.filter(item=>Boolean(filters[item.action]));
+  const buckets=[];
+  const bucketMap=new Map();
+  visible.forEach(item=>{
+    const bucketMeta=activityBucketForDate(item.date,range.bucket,referenceDate);
+    let group=bucketMap.get(bucketMeta.key);
+    if(!group){
+      group={key:bucketMeta.key,label:bucketMeta.label,items:[]};
+      bucketMap.set(bucketMeta.key,group);
+      buckets.push(group);
+    }
+    group.items.push(item);
+  });
+  buckets.forEach((group,index)=>{group.shade=index%2===0?'tint':'white'});
+  return{range,cutoffDate,referenceDate,counts,totalVisible:visible.length,items:visible,buckets};
+}
+// END ACTIVITY SIDEBAR HELPERS
 
 // BEGIN DATA MERGE HELPERS
 const MERGE_MISSING=Symbol('merge-missing');
@@ -661,6 +983,93 @@ let csrfToken='';
 let journalMetricRefreshPromise=null;
 let journalMetricRefreshTimer=null;
 const journalSuggestionCache=new Map();
+const ACTIVITY_PREF_KEY='pt_activity_sidebar_v1';
+let activityRange='30d';
+let activityFilters={submitted:true,accepted:true,rejected:true};
+try{
+  const savedPref=JSON.parse(localStorage.getItem(ACTIVITY_PREF_KEY)||'null');
+  if(savedPref&&typeof savedPref==='object'){
+    if(ACTIVITY_RANGES.some(item=>item.key===savedPref.range))activityRange=savedPref.range;
+    if(savedPref.filters&&typeof savedPref.filters==='object'){
+      activityFilters={
+        submitted:savedPref.filters.submitted!==false,
+        accepted:savedPref.filters.accepted!==false,
+        rejected:savedPref.filters.rejected!==false
+      };
+    }
+  }
+}catch{}
+function saveActivitySidebarPrefs(){
+  try{localStorage.setItem(ACTIVITY_PREF_KEY,JSON.stringify({range:activityRange,filters:activityFilters}))}catch{}
+}
+function formatActivityItemDate(isoDate,granularity){
+  const parts=parseIsoDateParts(isoDate);if(!parts)return fD(isoDate);
+  if(granularity==='day')return `${String(parts.month).padStart(2,'0')}/${String(parts.day).padStart(2,'0')}`;
+  return `${ACTIVITY_MONTH_NAMES[parts.month-1]} ${parts.day}`;
+}
+function renderActivitySidebarInner(){
+  const model=collectActivitySidebarEntries(papers,{rangeKey:activityRange,filters:activityFilters,referenceDate:td()});
+  const anySelected=activityFilters.submitted||activityFilters.accepted||activityFilters.rejected;
+  const filterHTML=['submitted','accepted','rejected'].map(key=>{
+    const meta=ACTIVITY_ACTION_META[key];
+    const checked=Boolean(activityFilters[key]);
+    return `<label class="as-filter act-${key} ${checked?'on':''}" title="Show ${meta.fullLabel} events"><input type="checkbox" data-as-action="${key}" ${checked?'checked':''}><span class="as-flbl">${meta.label}</span><em class="as-fcnt">${model.counts[key]}</em></label>`;
+  }).join('');
+  const rangeHTML=ACTIVITY_RANGES.map(item=>`<button type="button" class="as-range-btn ${activityRange===item.key?'ac':''}" data-as-range="${item.key}" title="${escAttr(item.title)}" aria-pressed="${activityRange===item.key?'true':'false'}">${item.label}</button>`).join('');
+  let bodyHTML='';
+  if(!anySelected){
+    bodyHTML='<div class="as-empty">Select at least one action above to view timeline entries.</div>';
+  }else if(!model.buckets.length){
+    bodyHTML=`<div class="as-empty">No tracked actions in the last ${esc(model.range.label)}.</div>`;
+  }else{
+    bodyHTML=model.buckets.map(bucket=>{
+      const itemsHTML=bucket.items.map(item=>{
+        const meta=ACTIVITY_ACTION_META[item.action];
+        const tip=`${meta.fullLabel} · ${fD(item.date)} — ${item.paperTitle}${item.journal?' ('+item.journal+')':''}`;
+        return `<button type="button" class="as-item" data-as-paper="${escAttr(item.paperId)}" title="${escAttr(tip)}"><span class="as-dot" style="background:${meta.color}"></span><div class="as-item-top"><span class="as-badge" style="color:${meta.color};background:${meta.bg};border-color:${meta.border}">${meta.fullLabel}</span><span class="as-date">${esc(formatActivityItemDate(item.date,model.range.bucket))}</span></div><div class="as-item-title">${esc(item.paperTitle)}</div>${item.journal?`<div class="as-item-journal">${esc(item.journal)}</div>`:''}</button>`;
+      }).join('');
+      return `<section class="as-band as-band-${bucket.shade}" data-as-bucket="${escAttr(bucket.key)}"><div class="as-band-head"><span class="as-band-label">${esc(bucket.label)}</span>${bucket.items.length>1?`<span class="as-band-count">${bucket.items.length}</span>`:''}</div><div class="as-band-list">${itemsHTML}</div></section>`;
+    }).join('');
+  }
+  return `<div class="as-head"><div class="as-title-row"><span class="as-title">📌 Activity</span><span class="as-meta"><span>${esc(model.range.bucketLabel)}</span><span class="as-total">${model.totalVisible}</span></span></div><div class="as-filters" role="group" aria-label="Filter tracked actions">${filterHTML}</div><div class="as-ranges" role="group" aria-label="Activity time window">${rangeHTML}</div></div><div class="as-scroll" id="activitySidebarScroll">${bodyHTML}</div>`;
+}
+function bindActivitySidebarEvents(){
+  const sidebar=document.getElementById('activitySidebar');
+  if(!sidebar)return;
+  sidebar.querySelectorAll('input[data-as-action]').forEach(box=>{
+    box.onchange=()=>{
+      const key=box.dataset.asAction;
+      if(!Object.hasOwn(activityFilters,key))return;
+      activityFilters[key]=box.checked;
+      saveActivitySidebarPrefs();
+      updateActivitySidebar();
+    };
+  });
+  sidebar.querySelectorAll('button[data-as-range]').forEach(btn=>{
+    btn.onclick=()=>{
+      const next=btn.dataset.asRange;
+      if(!next||next===activityRange)return;
+      activityRange=next;
+      saveActivitySidebarPrefs();
+      updateActivitySidebar(true);
+    };
+  });
+  sidebar.querySelectorAll('button[data-as-paper]').forEach(btn=>{
+    btn.onclick=()=>{
+      const id=btn.dataset.asPaper;
+      if(id)viewTimeline(id);
+    };
+  });
+}
+function updateActivitySidebar(resetScroll=false){
+  const sidebar=document.getElementById('activitySidebar');
+  if(!sidebar)return;
+  const prevScroll=resetScroll?0:(document.getElementById('activitySidebarScroll')?.scrollTop||0);
+  sidebar.innerHTML=renderActivitySidebarInner();
+  const scrollBox=document.getElementById('activitySidebarScroll');
+  if(scrollBox)scrollBox.scrollTop=prevScroll;
+  bindActivitySidebarEvents();
+}
 
 function storageStatusHTML(){
   const text={loading:'Connecting to backend',saving:'Writing data file',saved:'Connected',error:'Backend save failed'}[storageState]||'Unknown storage status';
@@ -1180,20 +1589,7 @@ function render(){
 
   const newBtnClass=isPapers?'':'rev';
   const acTabClass=isPapers?'ac':'ac-rev';
-
-  app.innerHTML=`
-  <div class="header"><div class="hi"><div class="ha"><div><h1>📑 Submission & Peer Review Tracker</h1><p>${IS_LOCAL_BACKEND?'Git-trackable business data · Account details stay local':'Private Git-tracked data · Authenticated remote API'}</p>${storageStatusHTML()}</div><div class="hb"><button class="hbtn" onclick="doImport()">📥 Import</button><button class="hbtn" onclick="doExport()">📋 Export Backup</button><button class="hbtn ${newBtnClass}" id="xNew">+ New ${isPapers?'Submission':'Review'}</button><button class="hbtn" onclick="logout()">Lock</button></div></div>${(isPapers?papers:reviews).length?`<div class="sr">${stH}</div>`:''}</div></div>
-  ${bkH}
-  <div class="tabs">
-    <button class="tab tab-main ${isPapers?acTabClass:''}" data-t="papers">📝 Submissions</button>
-    <button class="tab tab-main ${!isPapers?acTabClass:''}" data-t="reviews">📪 Peer Reviews</button>
-  </div>
-  <div class="tabs" style="padding-top:0;border-bottom:none;margin-top:4px">
-    <button class="tab ${view==='list'?'ac':''}" data-v="list">📋 List</button>
-    <button class="tab ${view==='dashboard'?'ac':''}" data-v="dashboard">📊 Dashboard</button>
-    ${view==='list'?`<button class="tab" onclick="toggleSelectMode()" style="margin-left:auto;font-size:12px">${selectMode?'Exit Multi-select':'☑️ Multi-select'}</button>`:''}
-  </div>
-  ${view==='list'?`
+  const toolbarHTML=view==='list'?`
   <div class="tb">
     <div class="sbox"><span class="ic">🔍</span><input id="xSch" placeholder="Search titles, journals, co-authors, or tags..." value="${escAttr(search)}"></div>
     <div class="gtog">
@@ -1211,8 +1607,25 @@ function render(){
       `}
     </div>
   </div>
-  `:''}
-  <div class="ct ${view==='dashboard'?'dashboard-limited':''}">${selectBar}${view==='dashboard'?filtContent:''}${dashContent}${view==='list'?gH:''}</div>`;
+  `:'';
+  const contentHTML=`<div class="ct ${view==='dashboard'?'dashboard-limited':''}">${selectBar}${view==='dashboard'?filtContent:''}${dashContent}${view==='list'?gH:''}</div>`;
+  const workspaceHTML=isPapers
+    ?`<div class="papers-shell"><aside class="activity-sidebar" id="activitySidebar" aria-label="Submission activity timeline">${renderActivitySidebarInner()}</aside><div class="papers-main">${toolbarHTML}${contentHTML}</div></div>`
+    :`${toolbarHTML}${contentHTML}`;
+
+  app.innerHTML=`
+  <div class="header"><div class="hi"><div class="ha"><div><h1>📑 Submission & Peer Review Tracker</h1><p>${IS_LOCAL_BACKEND?'Git-trackable business data · Account details stay local':'Private Git-tracked data · Authenticated remote API'}</p>${storageStatusHTML()}</div><div class="hb"><button class="hbtn" onclick="doImport()">📥 Import</button><button class="hbtn" onclick="doExport()">📋 Export Backup</button><button class="hbtn ${newBtnClass}" id="xNew">+ New ${isPapers?'Submission':'Review'}</button><button class="hbtn" onclick="logout()">Lock</button></div></div>${(isPapers?papers:reviews).length?`<div class="sr">${stH}</div>`:''}</div></div>
+  ${bkH}
+  <div class="tabs">
+    <button class="tab tab-main ${isPapers?acTabClass:''}" data-t="papers">📝 Submissions</button>
+    <button class="tab tab-main ${!isPapers?acTabClass:''}" data-t="reviews">📪 Peer Reviews</button>
+  </div>
+  <div class="tabs" style="padding-top:0;border-bottom:none;margin-top:4px">
+    <button class="tab ${view==='list'?'ac':''}" data-v="list">📋 List</button>
+    <button class="tab ${view==='dashboard'?'ac':''}" data-v="dashboard">📊 Dashboard</button>
+    ${view==='list'?`<button class="tab" onclick="toggleSelectMode()" style="margin-left:auto;font-size:12px">${selectMode?'Exit Multi-select':'☑️ Multi-select'}</button>`:''}
+  </div>
+  ${workspaceHTML}`;
 
   bindEvents();
 }
@@ -1748,6 +2161,7 @@ function bindEvents(){
         if(id){detailId=id;render()}
       }
     });
+    bindActivitySidebarEvents();
   }else{
     document.querySelectorAll('.pc[data-rid]').forEach(c=>{
       c.onclick=e=>{
@@ -1916,9 +2330,76 @@ function timelineEventOptionsHTML(choices,selected=''){
   (choices||[]).forEach(label=>{html+=`<option value="${escAttr(label)}" ${timelineLabelsEqual(label,selected)?'selected':''}>${esc(label)}</option>`});
   return html;
 }
-function paperTimelineEventColor(label,fallback='#94a3b8'){
-  const mappedStatus=timelineStatusForEvent(label);
+function paperTimelineEventColor(label,fallback='#94a3b8',resolvedStatus=''){
+  const mappedStatus=resolvedStatus||timelineStatusForEvent(label);
   return(ST.find(status=>status.key===mappedStatus)||ST.find(status=>status.label===label))?.color||fallback;
+}
+function setupCurrentJournalNoteDropdown(input,getJournal){
+  if(!input||typeof getJournal!=='function')return;
+  const host=input.parentElement;if(!host)return;
+  host.classList.add('note-picker-wrap');
+  const existing=host.querySelector('.note-suggestions');
+  if(existing)existing.remove();
+  const menu=document.createElement('div');
+  menu.className='note-suggestions';
+  menu.setAttribute('role','listbox');
+  host.appendChild(menu);
+  input.setAttribute('autocomplete','off');
+  input.setAttribute('aria-autocomplete','list');
+  input.setAttribute('aria-expanded','false');
+  let active=false,currentOption='',suppressOpen=false;
+  const close=()=>{
+    menu.replaceChildren();
+    menu.classList.remove('open-up');
+    currentOption='';active=false;
+    input.setAttribute('aria-expanded','false');
+  };
+  const choose=journal=>{
+    suppressOpen=true;
+    input.value=journal;
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+    close();
+    input.focus();
+    suppressOpen=false;
+  };
+  const open=(matchTyped=false)=>{
+    if(suppressOpen)return;
+    const journal=String(getJournal()||'').trim();
+    if(!journal){close();return}
+    const typed=input.value.trim();
+    if(matchTyped&&typed&&!journal.toLowerCase().includes(typed.toLowerCase())){close();return}
+    if(matchTyped&&typed&&journal.toLowerCase()===typed.toLowerCase()){close();return}
+    currentOption=journal;active=false;
+    menu.replaceChildren();
+    const button=document.createElement('button');
+    button.type='button';button.className='note-suggestion';button.setAttribute('role','option');
+    const tag=document.createElement('span');tag.className='note-suggestion-tag';tag.textContent='Current journal';
+    const name=document.createElement('span');name.className='note-suggestion-name';name.textContent=journal;
+    button.append(tag,name);
+    button.onpointerdown=event=>event.preventDefault();
+    button.onclick=()=>choose(journal);
+    menu.appendChild(button);
+    const modal=input.closest('.md');
+    const rect=input.getBoundingClientRect();
+    const limitBottom=modal?modal.getBoundingClientRect().bottom:window.innerHeight;
+    menu.classList.toggle('open-up',rect.bottom+64>limitBottom);
+    input.setAttribute('aria-expanded','true');
+  };
+  input.addEventListener('focus',()=>open(false));
+  input.addEventListener('click',()=>open(false));
+  input.addEventListener('input',()=>open(true));
+  input.addEventListener('blur',()=>setTimeout(close,120));
+  input.addEventListener('keydown',event=>{
+    if((event.key==='ArrowDown'||event.key==='ArrowUp')&&currentOption){
+      event.preventDefault();active=true;
+      const btn=menu.querySelector('.note-suggestion');if(btn)btn.classList.add('active');
+    }else if(event.key==='Enter'&&active&&currentOption){
+      event.preventDefault();choose(currentOption);
+    }else if(event.key==='Escape'){
+      close();
+    }
+  });
 }
 
 function showPaperForm(isN){
@@ -1939,7 +2420,7 @@ function showPaperForm(isN){
     const eventChoices=timelineEventChoices(draftLabels,p.timeline);
     let tlH='';tl.forEach(ev=>{
       if(timelineEditingId===ev.id){
-        tlH+=`<div class="tl-ev tl-ev-editing" data-event-editor="${escAttr(ev.id)}"><div class="dot" style="background:${ev.color||'#94a3b8'}"></div><div class="tl-edit-fields"><input type="date" class="fi" data-ev-date value="${escAttr(ev.date||'')}" aria-label="Event date"><select class="fi" data-ev-label aria-label="Event type">${timelineEventOptionsHTML(eventChoices,ev.label)}</select><input class="fi" data-ev-note value="${escAttr(ev.note||'')}" placeholder="Optional note" aria-label="Event note"></div><div class="tl-edit-actions"><button type="button" class="bcan cancel-edit-ev" data-evid="${escAttr(ev.id)}">Cancel</button><button type="button" class="bsav save-edit-ev" data-evid="${escAttr(ev.id)}">Done</button></div></div>`;
+        tlH+=`<div class="tl-ev tl-ev-editing" data-event-editor="${escAttr(ev.id)}"><div class="dot" style="background:${ev.color||'#94a3b8'}"></div><div class="tl-edit-fields"><input type="date" class="fi" data-ev-date value="${escAttr(ev.date||'')}" aria-label="Event date"><select class="fi" data-ev-label aria-label="Event type">${timelineEventOptionsHTML(eventChoices,ev.label)}</select><div class="note-picker-wrap"><input class="fi" data-ev-note value="${escAttr(ev.note||'')}" placeholder="Current journal or note" aria-label="Event note"></div></div><div class="tl-edit-actions"><button type="button" class="bcan cancel-edit-ev" data-evid="${escAttr(ev.id)}">Cancel</button><button type="button" class="bsav save-edit-ev" data-evid="${escAttr(ev.id)}">Done</button></div></div>`;
       }else{
         tlH+=`<div class="tl-ev"><div class="dot" style="background:${ev.color||'#94a3b8'}"></div><div class="date">${fD(ev.date)}</div><div class="label">${esc(ev.label)}</div>${ev.note?`<div class="note">${esc(ev.note)}</div>`:''}<div class="tl-ev-actions"><button type="button" class="tl-ev-action edit-ev" data-evid="${escAttr(ev.id)}" title="${timelineEditingId?'Finish editing the current event first':'Edit event'}" aria-label="Edit event" ${timelineEditingId?'disabled':''}>✎</button><button type="button" class="tl-ev-action del-ev" data-evid="${escAttr(ev.id)}" title="Delete event" aria-label="Delete event">✕</button></div></div>`;
       }
@@ -1993,7 +2474,7 @@ function showPaperForm(isN){
     <div class="tl-add">
       <div class="fg" style="flex:0 0 105px"><label class="fl">Date</label><input type="date" class="fi" id="evD" value="${escAttr(timelineAddDraft.date)}"></div>
       <div class="fg" style="flex:1"><label class="fl">Event</label><select class="fi" id="evL">${timelineEventOptionsHTML(eventChoices,timelineAddDraft.label)}</select></div>
-      <div class="fg" style="flex:1"><label class="fl">Note</label><input class="fi" id="evN" value="${escAttr(timelineAddDraft.note)}" placeholder="Optional"></div>
+      <div class="fg" style="flex:1"><label class="fl">Note</label><input class="fi" id="evN" value="${escAttr(timelineAddDraft.note)}" placeholder="Current journal or note"></div>
       <button class="bsav" id="evA" style="padding:7px 10px;flex-shrink:0">+</button>
     </div>
     ${tl.length?`<div class="tl-list">${tlH}</div>`:'<div style="font-size:11px;color:var(--t3)">No events</div>'}
@@ -2004,6 +2485,8 @@ function showPaperForm(isN){
     ov.onclick=e=>{if(e.target===ov)e.stopPropagation()};
     setupJournalAutocomplete('fJ');
     setupJournalMetricPreview('fJ','fJMetric',p);
+    const currentEditorJournal=()=>String(document.getElementById('fJ')?.value??p.journal??'').trim();
+    setupCurrentJournalNoteDropdown(document.getElementById('evN'),currentEditorJournal);
     document.getElementById('fX').onclick=document.getElementById('fCa').onclick=()=>closeWithoutSaving();
     document.querySelectorAll('#fSO .sop').forEach(b=>{b.onclick=()=>{sync();p.status=b.dataset.sk;if(p.status!=='revision')p.deadline='';rf()}});
     document.getElementById('fR').onchange=e=>{sync();p.role=e.target.value;if(p.role!=='other')p.authorPosition='';rf()};
@@ -2015,7 +2498,9 @@ function showPaperForm(isN){
       if(event){
         eventEditor.querySelector('[data-ev-date]').oninput=e=>{event.date=e.target.value};
         eventEditor.querySelector('[data-ev-label]').onchange=e=>{event.label=e.target.value;event.color=paperTimelineEventColor(event.label)};
-        eventEditor.querySelector('[data-ev-note]').oninput=e=>{event.note=e.target.value};
+        const editNoteInput=eventEditor.querySelector('[data-ev-note]');
+        editNoteInput.oninput=e=>{event.note=e.target.value};
+        setupCurrentJournalNoteDropdown(editNoteInput,currentEditorJournal);
       }
     }
 
@@ -2024,12 +2509,21 @@ function showPaperForm(isN){
       const l=timelineAddDraft.label.trim();if(!l)return;
       if(!p.timeline)p.timeline=[];
       const event={id:uid(),date:timelineAddDraft.date,label:l,color:paperTimelineEventColor(l),note:timelineAddDraft.note.trim()};
-      const suggestedStatus=suggestedTimelineStatusForNewEvent(p.status,p.timeline,event);
+      const resolvedEventStatus=resolvedStatusForNewTimelineEvent(p.status,p.timeline,event,p.journal);
+      if(resolvedEventStatus)event.color=paperTimelineEventColor(l,'#94a3b8',resolvedEventStatus);
+      const suggestedStatus=suggestedTimelineStatusForNewEvent(p.status,p.timeline,event,p.journal);
+      const suggestedSubmittedDate=suggestedSubmissionDateForNewEvent(p.submittedDate,event);
       p.timeline.push(event);
       if(!draftLabels.includes(l))draftLabels.push(l);
       timelineAddDraft={date:td(),label:'',note:''};
       if(suggestedStatus&&window.confirm(`Change the manuscript status to "${gs(suggestedStatus).label}"?`)){
         p.status=suggestedStatus;if(p.status!=='revision')p.deadline='';
+      }
+      if(suggestedSubmittedDate){
+        const dateConfirmMessage=p.submittedDate
+          ?`Update the submission date from "${fD(p.submittedDate)}" to "${fD(suggestedSubmittedDate)}"?`
+          :`Set the submission date to "${fD(suggestedSubmittedDate)}"?`;
+        if(window.confirm(dateConfirmMessage))p.submittedDate=suggestedSubmittedDate;
       }
       rf();
     };
