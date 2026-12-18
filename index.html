@@ -591,6 +591,20 @@ function suggestedSubmissionDateForNewEvent(currentSubmittedDate,event){
   if(!date)return'';
   return date!==String(currentSubmittedDate||'').trim()?date:'';
 }
+function unsavedTimelineEventState(addDraft,todayDate='',editingEvent=null,editBackup=null){
+  const label=String(addDraft?.label||'').trim();
+  const date=String(addDraft?.date||'').trim();
+  const note=String(addDraft?.note||'').trim();
+  const hasEditedEvent=Boolean(editingEvent&&editBackup&&(
+    String(editingEvent.date||'')!==String(editBackup.date||'')||
+    String(editingEvent.label||'')!==String(editBackup.label||'')||
+    String(editingEvent.note||'')!==String(editBackup.note||'')
+  ));
+  if(label)return{kind:'pending_add',label,date,note,hasEditedEvent};
+  if(note||(date&&todayDate&&date!==todayDate))return{kind:'incomplete_add',label:'',date,note,hasEditedEvent};
+  if(hasEditedEvent)return{kind:'pending_edit',label:String(editingEvent.label||editBackup.label||'').trim(),date:String(editingEvent.date||'').trim(),note:String(editingEvent.note||'').trim(),hasEditedEvent:true};
+  return{kind:'none',label:'',date:'',note:'',hasEditedEvent:false};
+}
 const timelineLabelsEqual=(left,right)=>normalizeTimelineLabel(left)===normalizeTimelineLabel(right);
 function timelineEventChoices(values,events=[]){
   const seen=new Set();
@@ -2508,9 +2522,8 @@ function showPaperForm(isN){
       }
     }
 
-    document.getElementById('evA').onclick=()=>{
-      sync();
-      const l=timelineAddDraft.label.trim();if(!l)return;
+    function commitTimelineAddDraft(){
+      const l=timelineAddDraft.label.trim();if(!l)return false;
       if(!p.timeline)p.timeline=[];
       const event={id:uid(),date:timelineAddDraft.date,label:l,color:paperTimelineEventColor(l),note:timelineAddDraft.note.trim()};
       const resolvedEventStatus=resolvedStatusForNewTimelineEvent(p.status,p.timeline,event,p.journal);
@@ -2529,6 +2542,12 @@ function showPaperForm(isN){
           :`Set the submission date to "${fD(suggestedSubmittedDate)}"?`;
         if(window.confirm(dateConfirmMessage))p.submittedDate=suggestedSubmittedDate;
       }
+      return true;
+    }
+
+    document.getElementById('evA').onclick=()=>{
+      sync();
+      if(!commitTimelineAddDraft())return;
       rf();
     };
     document.querySelectorAll('.edit-ev').forEach(b=>{b.onclick=()=>{sync();timelineEditingId=b.dataset.evid;timelineEditBackup=cloneMergeValue(p.timeline.find(ev=>ev.id===timelineEditingId));rf()}});
@@ -2545,6 +2564,36 @@ function showPaperForm(isN){
 
     document.getElementById('fSv').onclick=async()=>{
       sync();if(!p.title.trim()){toast('Please enter a title','error');return}
+      let timelineUpdatedBeforeSave=false;
+      const editingEvent=timelineEditingId?(p.timeline||[]).find(ev=>ev.id===timelineEditingId):null;
+      const unsavedTimeline=unsavedTimelineEventState(timelineAddDraft,td(),editingEvent,timelineEditBackup);
+      if(timelineEditingId){
+        if(unsavedTimeline.hasEditedEvent){
+          const editSummary=`"${editingEvent.label||timelineEditBackup.label}"${editingEvent.date?` · ${fD(editingEvent.date)}`:''}`;
+          if(!window.confirm(`You have unsaved changes to the timeline event (${editSummary}). Save those event changes too?\n\nOK = Keep event changes and save\nCancel = Discard event changes and save`)){
+            const index=p.timeline.findIndex(ev=>ev.id===timelineEditingId);
+            if(index>=0&&timelineEditBackup)p.timeline[index]=cloneMergeValue(timelineEditBackup);
+          }
+        }
+        timelineEditingId='';timelineEditBackup=null;timelineUpdatedBeforeSave=true;
+      }
+      if(unsavedTimeline.kind==='pending_add'){
+        const addSummary=`"${unsavedTimeline.label}"${unsavedTimeline.date?` · ${fD(unsavedTimeline.date)}`:''}`;
+        if(window.confirm(`You have an unsaved timeline event (${addSummary}). Save it with this submission?\n\nOK = Add event and save\nCancel = Save without this event`)){
+          commitTimelineAddDraft();
+        }else{
+          timelineAddDraft={date:td(),label:'',note:''};
+        }
+        timelineUpdatedBeforeSave=true;
+      }else if(unsavedTimeline.kind==='incomplete_add'){
+        if(!window.confirm('You started entering a timeline event without selecting an Event type. Save this submission without it?\n\nOK = Save without this incomplete event\nCancel = Stay in editor to finish the event')){
+          document.getElementById('evL')?.focus();
+          return;
+        }
+        timelineAddDraft={date:td(),label:'',note:''};
+        timelineUpdatedBeforeSave=true;
+      }
+      if(timelineUpdatedBeforeSave)rf();
       if(pendingWorkId==='__new__'){p.workId=uid()}
       else if(pendingWorkId){p.workId=pendingWorkId}
       else{p.workId=''}
